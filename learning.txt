@@ -1,0 +1,19 @@
+## ID Strategies Overview
+SEQUENCE uses database sequence object to generate IDs before insert; IDENTITY uses table's auto-increment during insert. SEQUENCE supports sharing across tables and bulk allocation; IDENTITY is table-bound and sequential per table.
+
+## Key Differences Table
+
+| Aspect |                  SEQUENCE |                  IDENTITY |
+|--------|                  ----------|                ----------|
+| **Timing**  | Before insert (batch-friendly) | During insert (one-by-one) |
+| **Sharing** | Multiple tables | Single table only |
+| **Performance** | Faster bulk inserts | Slower for high volume |
+| **Example** | `NEXTVAL('seq')` pre-fetch | `AUTO_INCREMENT` post-insert |
+
+## vs UUID & Use Cases
+UUID offers global uniqueness (random 128-bit) without DB coordination, but larger/slower indexing than SEQUENCE's compact sequential numbers. Use SEQUENCE for single-DB performance; UUID for distributed systems; IDENTITY for simple single-table apps.
+
+
+Collection<? extends GrantedAuthority> authorities;
+1.preventing unsafe mutations (read-only).
+2.declares a collection holding objects of some unknown type that implements or extends the GrantedAuthority interface
